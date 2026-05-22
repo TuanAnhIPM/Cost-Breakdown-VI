@@ -25,17 +25,17 @@ export const melodyLancasterSeed: Project = {
       id: 'tr-1',
       name: 'Heritage Train Đà Nẵng → Huế (4 vé)',
       category: 'Transportation',
-      amount: 40,         // 250,000 VND/vé × 4 — giá mua trực tiếp
-      retailPrice: 48,    // Qua 12go.asia / booking sites — thêm phí đặt chỗ
-      note: '250,000 VND/vé × 4 — tàu scenic HD2/HD4 qua đèo Hải Vân | Retail: 12go.asia ~$12/vé',
+      amount: 28,         // 180,000 VND/vé × 4 — giá thực tế tàu SE/HD qua đèo Hải Vân (2025)
+      retailPrice: 44,    // 12go.asia / Baolau booking fee thêm ~$4/vé → $11/vé × 4
+      note: '180,000 VND/vé × 4 — tàu SE hoặc HD qua đèo Hải Vân | Retail 12go.asia ~$11/vé | Cũ: 250,000 VND — đã sửa theo giá thực 2025',
     },
     {
       id: 'tr-2',
       name: 'Xe 7 chỗ riêng + tài xế (5 ngày)',
       category: 'Transportation',
-      amount: 400,        // ~2,000,000 VND/ngày × 5 — rate agency/direct
-      retailPrice: 525,   // Tourist tự thuê xe riêng qua Klook/booking: ~2,625,000 VND/ngày
-      note: '~$80/ngày × 5 ngày — rate agency | Retail tự thuê: ~$105/ngày (Klook/Viator private car)',
+      amount: 260,        // 1,300,000 VND/ngày × 5 — rate thực tế agency/direct Đà Nẵng 2025
+      retailPrice: 475,   // Tourist tự thuê qua Klook/Viator: ~1,900,000–2,000,000 VND/ngày × 5
+      note: '~$52/ngày × 5 ngày — rate agency/direct 2025 | Retail Klook private car: ~$95/ngày | Cũ: $80/ngày — đã sửa theo thị trường thực',
     },
 
     // ══════════════════════════════════════════════════════════════════
@@ -53,9 +53,9 @@ export const melodyLancasterSeed: Project = {
       id: 'bana-2',
       name: 'Bà Nà Hills — Buffet Lunch (4 người)',
       category: 'Meals',
-      amount: 56,         // 350,000 VND/người × 4
-      retailPrice: 56,    // Giá nhà hàng fixed, không discount
-      note: '350,000 VND/người × 4 — Four Seasons Restaurant | ⚠️ KV BỎ SÓT khỏi offer | Agency ĐÃ bao',
+      amount: 61,         // 380,000 VND/người × 4 — giá buffet 2025/2026
+      retailPrice: 61,    // Giá nhà hàng fixed, không discount
+      note: '380,000 VND/người × 4 — Four Seasons Restaurant (giá 2025, cũ 350,000) | ⚠️ KV BỎ SÓT khỏi offer | Agency ĐÃ bao',
     },
     {
       id: 'bana-3',
@@ -99,27 +99,11 @@ export const melodyLancasterSeed: Project = {
     // ══════════════════════════════════════════════════════════════════
     {
       id: 'hue-1',
-      name: 'Đại Nội Huế — Vé vào cửa (4 người)',
+      name: 'Vé Combo 3 điểm Huế — Đại Nội + Khải Định + Minh Mạng (4 người)',
       category: 'Tickets & Entry',
-      amount: 32,         // 200,000 VND/người × 4
-      retailPrice: 32,    // Giá niêm yết Trung tâm Bảo tồn Di tích Cố đô Huế
-      note: '200,000 VND/người × 4 — bao gồm Tử Cấm Thành | hueworldheritage.org.vn',
-    },
-    {
-      id: 'hue-2',
-      name: 'Lăng Khải Định — Vé vào cửa (4 người)',
-      category: 'Tickets & Entry',
-      amount: 24,         // 150,000 VND/người × 4
-      retailPrice: 24,    // Giá niêm yết
-      note: '150,000 VND/người × 4 | Combo 3 điểm (Đại Nội + Khải Định + Minh Mạng) = 420,000 VND/người tiết kiệm hơn',
-    },
-    {
-      id: 'hue-3',
-      name: 'Lăng Minh Mạng — Vé vào cửa (4 người)',
-      category: 'Tickets & Entry',
-      amount: 24,         // 150,000 VND/người × 4
-      retailPrice: 24,
-      note: '150,000 VND/người × 4 | Mua combo tiết kiệm 30,000 VND/người so với mua lẻ',
+      amount: 67,         // 420,000 VND/người × 4 — combo 3 điểm tiết kiệm hơn mua lẻ
+      retailPrice: 80,    // Mua lẻ: (200,000 + 150,000 + 150,000) × 4 = 500,000 VND/người = $80 tổng
+      note: 'Combo 420,000 VND/người × 4 — tiết kiệm 80,000 VND/người so với mua lẻ | Lẻ: $80 tổng | hueworldheritage.org.vn',
     },
     {
       id: 'hue-4',

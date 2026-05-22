@@ -26,9 +26,6 @@ export function updateProject(updated: Project): void {
 }
 
 export function loadMelodySeed(): void {
-  const existing = getProjects()
-  const alreadyLoaded = existing.find((p) => p.id === melodyLancasterSeed.id)
-  if (!alreadyLoaded) {
-    saveProjects([melodyLancasterSeed, ...existing])
-  }
+  const existing = getProjects().filter((p) => p.id !== melodyLancasterSeed.id)
+  saveProjects([melodyLancasterSeed, ...existing])
 }

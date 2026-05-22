@@ -4,7 +4,7 @@ import type { Project } from './types'
 // Tỷ giá: 1 USD ≈ 25,000 VND (Dec 2024)
 // amount       = giá cost thực tế KV phải trả (nghiên cứu thị trường / nhà cung cấp)
 // retailPrice  = giá khách tự book lẻ (Klook / GetYourGuide / walk-up / taxi app)
-// agencyPrice  = Agency Đà Nẵng báo NET toàn gói 5 ngày cho KV
+// agencyPrice  = Agency Đà Nẵng báo $425/pax × 4 pax = $1,700 toàn gói 5 ngày (incl. meals)
 // quotedPrice  = KV đang báo cho khách (chỉ activities, chưa gồm meals)
 // ───────────────────────────────────────────────────────────────────────────
 
@@ -14,7 +14,7 @@ export const melodyLancasterSeed: Project = {
   client: 'Melody Lancaster',
   pax: 4,
   quotedPrice: 1100,  // KV báo khách (activities only)
-  agencyPrice: 425,   // Agency báo NET toàn gói (incl. meals)
+  agencyPrice: 1700,  // Agency báo $425/pax × 4 pax (incl. meals toàn gói)
   createdAt: '2024-12-20T00:00:00.000Z',
   items: [
 

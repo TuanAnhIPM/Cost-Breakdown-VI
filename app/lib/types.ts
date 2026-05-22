@@ -22,7 +22,8 @@ export type CostItem = {
   id: string
   name: string
   category: Category
-  amount: number
+  amount: number        // Giá cost thực (KV trả)
+  retailPrice?: number  // Giá nếu khách tự book lẻ (Klook / walk-up)
   note?: string
 }
 
@@ -30,8 +31,9 @@ export type Project = {
   id: string
   name: string
   client?: string
-  pax: number           // số người
-  quotedPrice?: number  // giá báo cho khách (USD)
+  pax: number
+  quotedPrice?: number  // Giá KV báo cho khách
+  agencyPrice?: number  // Giá agency báo NET (toàn gói)
   items: CostItem[]
   createdAt: string
 }

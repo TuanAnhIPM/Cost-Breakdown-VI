@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { getProjects, saveProjects } from '@/app/lib/storage'
+import { getProjects, saveProjects, loadMelodySeed } from '@/app/lib/storage'
 import type { Project } from '@/app/lib/types'
 
 function fmt(n: number) {
@@ -14,7 +14,8 @@ export default function HomePage() {
   const [showForm, setShowForm] = useState(false)
   const [name, setName] = useState('')
   const [client, setClient] = useState('')
-  const [budget, setBudget] = useState('')
+  const [pax, setPax] = useState('1')
+  const [quotedPrice, setQuotedPrice] = useState('')
 
   useEffect(() => {
     setProjects(getProjects())
@@ -27,24 +28,31 @@ export default function HomePage() {
       id: crypto.randomUUID(),
       name: name.trim(),
       client: client.trim() || undefined,
-      budget: budget ? parseFloat(budget) : undefined,
+      pax: parseInt(pax) || 1,
+      quotedPrice: quotedPrice ? parseFloat(quotedPrice) : undefined,
       items: [],
       createdAt: new Date().toISOString(),
     }
-    const updated = [...projects, project]
+    const updated = [project, ...projects]
     setProjects(updated)
     saveProjects(updated)
     setName('')
     setClient('')
-    setBudget('')
+    setPax('1')
+    setQuotedPrice('')
     setShowForm(false)
   }
 
   function handleDelete(id: string) {
-    if (!confirm('Delete this project and all its cost items?')) return
+    if (!confirm('Xoá project này và toàn bộ cost items?')) return
     const updated = projects.filter((p) => p.id !== id)
     setProjects(updated)
     saveProjects(updated)
+  }
+
+  function handleLoadSeed() {
+    loadMelodySeed()
+    setProjects(getProjects())
   }
 
   function totalCost(p: Project) {
@@ -68,6 +76,7 @@ export default function HomePage() {
         </button>
       </div>
 
+      {/* Create modal */}
       {showForm && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
@@ -75,58 +84,65 @@ export default function HomePage() {
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Project Name <span className="text-red-500">*</span>
+                  Tên Project <span className="text-red-500">*</span>
                 </label>
                 <input
                   autoFocus
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Office Renovation"
+                  placeholder="VD: Melody Lancaster — Đà Nẵng"
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Client</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Khách hàng</label>
                 <input
                   type="text"
                   value={client}
                   onChange={(e) => setClient(e.target.value)}
-                  placeholder="e.g. Acme Corp"
+                  placeholder="VD: Melody Lancaster"
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Budget ($)</label>
-                <input
-                  type="number"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  placeholder="0.00"
-                  min="0"
-                  step="0.01"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Số người (pax)</label>
+                  <input
+                    type="number"
+                    value={pax}
+                    onChange={(e) => setPax(e.target.value)}
+                    min="1"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Giá báo khách ($)</label>
+                  <input
+                    type="number"
+                    value={quotedPrice}
+                    onChange={(e) => setQuotedPrice(e.target.value)}
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
               </div>
               <div className="flex gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => {
-                    setShowForm(false)
-                    setName('')
-                    setClient('')
-                    setBudget('')
-                  }}
+                  onClick={() => { setShowForm(false); setName(''); setClient(''); setPax('1'); setQuotedPrice('') }}
                   className="flex-1 border border-gray-300 text-gray-700 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors"
                 >
-                  Cancel
+                  Huỷ
                 </button>
                 <button
                   type="submit"
                   disabled={!name.trim()}
                   className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
                 >
-                  Create
+                  Tạo
                 </button>
               </div>
             </form>
@@ -135,73 +151,103 @@ export default function HomePage() {
       )}
 
       {projects.length === 0 ? (
-        <div className="text-center py-24">
+        <div className="text-center py-20">
           <div className="text-5xl mb-4">📋</div>
-          <p className="text-lg font-medium text-gray-600">No projects yet</p>
-          <p className="text-sm text-gray-400 mt-1">Create your first project to start tracking costs</p>
+          <p className="text-lg font-medium text-gray-600">Chưa có project nào</p>
+          <p className="text-sm text-gray-400 mt-1 mb-6">Tạo project mới hoặc load dữ liệu mẫu</p>
+          <button
+            onClick={handleLoadSeed}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
+          >
+            📂 Load dữ liệu Melody Lancaster (Đà Nẵng → Huế)
+          </button>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => {
-            const total = totalCost(project)
-            const pct = project.budget ? Math.min((total / project.budget) * 100, 100) : null
-            const overBudget = project.budget && total > project.budget
-            return (
-              <div
-                key={project.id}
-                className="bg-white rounded-xl border border-gray-200 p-5 hover:border-blue-300 hover:shadow-sm transition-all"
-              >
-                <div className="flex items-start justify-between mb-1">
-                  <Link
-                    href={`/projects/${project.id}`}
-                    className="font-semibold text-gray-900 hover:text-blue-600 transition-colors leading-tight"
-                  >
-                    {project.name}
-                  </Link>
-                  <button
-                    onClick={() => handleDelete(project.id)}
-                    className="text-gray-300 hover:text-red-400 ml-2 text-xl leading-none transition-colors flex-shrink-0"
-                    title="Delete project"
-                  >
-                    ×
-                  </button>
-                </div>
-                {project.client && (
-                  <p className="text-xs text-gray-400 mb-3">{project.client}</p>
-                )}
-                <p className="text-2xl font-bold text-gray-900 mt-2">${fmt(total)}</p>
-                {project.budget && (
-                  <div className="mt-2">
-                    <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all ${overBudget ? 'bg-red-500' : pct! >= 80 ? 'bg-amber-500' : 'bg-green-500'}`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                    <p className="text-xs text-gray-400 mt-1">
-                      {overBudget ? (
-                        <span className="text-red-500">Over budget by ${fmt(total - project.budget!)}</span>
-                      ) : (
-                        `$${fmt(total)} of $${fmt(project.budget)} budget`
-                      )}
-                    </p>
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => {
+              const total = totalCost(project)
+              const perPax = project.pax > 0 ? total / project.pax : total
+              const margin = project.quotedPrice ? project.quotedPrice - total : null
+              const marginPct = project.quotedPrice && project.quotedPrice > 0
+                ? ((margin! / project.quotedPrice) * 100)
+                : null
+              const overCost = project.quotedPrice !== undefined && total > project.quotedPrice
+              const quotedPct = project.quotedPrice ? Math.min((total / project.quotedPrice) * 100, 100) : null
+
+              return (
+                <div key={project.id} className="bg-white rounded-xl border border-gray-200 p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+                  <div className="flex items-start justify-between mb-1">
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="font-semibold text-gray-900 hover:text-blue-600 transition-colors leading-tight"
+                    >
+                      {project.name}
+                    </Link>
+                    <button
+                      onClick={() => handleDelete(project.id)}
+                      className="text-gray-300 hover:text-red-400 ml-2 text-xl leading-none transition-colors flex-shrink-0"
+                      title="Xoá project"
+                    >
+                      ×
+                    </button>
                   </div>
-                )}
-                <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-                  <span className="text-xs text-gray-400">
-                    {project.items.length} item{project.items.length !== 1 ? 's' : ''}
-                  </span>
-                  <Link
-                    href={`/projects/${project.id}`}
-                    className="text-xs text-blue-600 font-medium hover:underline"
-                  >
-                    View breakdown →
-                  </Link>
+                  {project.client && (
+                    <p className="text-xs text-gray-400 mb-2">{project.client}</p>
+                  )}
+
+                  <div className="flex items-end justify-between mt-3">
+                    <div>
+                      <p className="text-xs text-gray-400">Tổng cost</p>
+                      <p className="text-2xl font-bold text-gray-900">${fmt(total)}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-gray-400">{project.pax} pax — mỗi người</p>
+                      <p className="text-lg font-semibold text-blue-600">${fmt(perPax)}</p>
+                    </div>
+                  </div>
+
+                  {project.quotedPrice !== undefined && (
+                    <div className="mt-3">
+                      <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${overCost ? 'bg-red-500' : quotedPct! >= 80 ? 'bg-amber-500' : 'bg-green-500'}`}
+                          style={{ width: `${quotedPct}%` }}
+                        />
+                      </div>
+                      <div className="flex justify-between mt-1">
+                        <p className="text-xs text-gray-400">Báo khách: ${fmt(project.quotedPrice)}</p>
+                        {marginPct !== null && (
+                          <p className={`text-xs font-medium ${margin! >= 0 ? 'text-green-600' : 'text-red-500'}`}>
+                            Margin {margin! >= 0 ? '+' : ''}{marginPct.toFixed(1)}%
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+                    <span className="text-xs text-gray-400">
+                      {project.items.length} items
+                    </span>
+                    <Link href={`/projects/${project.id}`} className="text-xs text-blue-600 font-medium hover:underline">
+                      Xem chi tiết →
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            )
-          })}
-        </div>
+              )
+            })}
+          </div>
+
+          <div className="mt-6 text-center">
+            <button
+              onClick={handleLoadSeed}
+              className="text-xs text-gray-400 hover:text-emerald-600 transition-colors"
+            >
+              + Load dữ liệu mẫu Melody Lancaster
+            </button>
+          </div>
+        </>
       )}
     </div>
   )

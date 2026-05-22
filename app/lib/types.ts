@@ -1,20 +1,20 @@
-export type Category = 'Labor' | 'Materials' | 'Equipment' | 'Overhead' | 'Other'
+export type Category = 'Transportation' | 'Tickets & Entry' | 'Guide' | 'Meals' | 'Other'
 
-export const CATEGORIES: Category[] = ['Labor', 'Materials', 'Equipment', 'Overhead', 'Other']
+export const CATEGORIES: Category[] = ['Transportation', 'Tickets & Entry', 'Guide', 'Meals', 'Other']
 
 export const CATEGORY_COLORS: Record<Category, string> = {
-  Labor: '#3B82F6',
-  Materials: '#10B981',
-  Equipment: '#F59E0B',
-  Overhead: '#8B5CF6',
+  Transportation: '#3B82F6',
+  'Tickets & Entry': '#10B981',
+  Guide: '#F59E0B',
+  Meals: '#F97316',
   Other: '#6B7280',
 }
 
 export const CATEGORY_BG: Record<Category, string> = {
-  Labor: 'bg-blue-100 text-blue-700',
-  Materials: 'bg-green-100 text-green-700',
-  Equipment: 'bg-amber-100 text-amber-700',
-  Overhead: 'bg-purple-100 text-purple-700',
+  Transportation: 'bg-blue-100 text-blue-700',
+  'Tickets & Entry': 'bg-green-100 text-green-700',
+  Guide: 'bg-amber-100 text-amber-700',
+  Meals: 'bg-orange-100 text-orange-700',
   Other: 'bg-gray-100 text-gray-700',
 }
 
@@ -30,7 +30,8 @@ export type Project = {
   id: string
   name: string
   client?: string
-  budget?: number
+  pax: number           // số người
+  quotedPrice?: number  // giá báo cho khách (USD)
   items: CostItem[]
   createdAt: string
 }

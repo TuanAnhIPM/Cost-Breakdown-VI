@@ -18,6 +18,12 @@ export default function HomePage() {
   const [quotedPrice, setQuotedPrice] = useState('')
 
   useEffect(() => {
+    // Auto-refresh seed nếu project Melody tồn tại nhưng chưa có retailPrice
+    const all = getProjects()
+    const melody = all.find((p) => p.id === 'melody-lancaster-danang-hue-dec2024')
+    if (melody && !melody.items.some((i) => i.retailPrice != null)) {
+      loadMelodySeed()
+    }
     setProjects(getProjects())
   }, [])
 
